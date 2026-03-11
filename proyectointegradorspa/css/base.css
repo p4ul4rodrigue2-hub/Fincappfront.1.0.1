@@ -1,0 +1,39 @@
+:root {
+    --primary-green: #2d6826; 
+    --light-bg: #f4f7f6;
+    --white: #ffffff;
+    --text-dark: #333;
+    --accent-green: #76bc21;
+}
+
+
+/* Colores para el modo oscuro */
+html.dark-theme {
+    --bg-color: #1a1a1a;
+    --sidebar-color: #111;
+    --text-color: #e0e0e0;
+    --card-bg: #2d2d2d;
+    --border-color: #444;
+}
+
+/* Aplicar las variables a los elementos generales */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.sidebar {
+    background-color: var(--sidebar-color);
+}
+
+.table-container table {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}

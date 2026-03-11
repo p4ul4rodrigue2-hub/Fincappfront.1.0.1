@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FincApp - Sistema de Gestión</title>
+    
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark-theme');
+        }
+    </script>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/logo.jpeg" alt="Logo FincApp" class="sidebar-logo">
+                <button id="toggle-btn" class="toggle-btn">☰</button>
+            </div>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="#" onclick="navigate('dashboard')">
+                        <span class="icon">📊</span>
+                        <span class="text">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="navigate('inventory')">
+                        <span class="icon">🐄</span>
+                        <span class="text">Inventory</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="navigate('health')">
+                        <span class="icon">💉</span>
+                        <span class="text">Health Records</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="navigate('weighing')">
+                        <span class="icon">⚖️</span>
+                        <span class="text">Weighing</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="navigate('notes')">
+                        <span class="icon">📝</span>
+                        <span class="text">Notes</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="navigate('settings')">
+                        <span class="icon">⚙️</span>
+                        <span class="text">Settings</span>
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="nav-links logout-container">
+                <li class="logout-item">
+                    <a href="#" id="btn-logout">
+                        <span class="icon">⬅️</span>
+                        <span class="text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="main-content" id="view-container">
+            </main>
+
+        <button class="voice-fab" id="start-voice">
+            <span>🎙️</span>
+        </button>
+        <div id="voice-status" class="voice-indicator">Listening...</div>
+    </div>
+
+  <script src="js/data.js"></script>
+<script type="module" src="js/router.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

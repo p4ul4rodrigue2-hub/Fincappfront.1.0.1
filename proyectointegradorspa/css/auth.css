@@ -1,0 +1,63 @@
+/* Contenedor que centra todo en la pantalla */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../logo.jpeg');
+    background-size: cover;
+    backdrop-filter: blur(8px);
+}
+
+.auth-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.auth-logo img {
+    max-width: 120px;
+    margin-bottom: 20px;
+}
+
+.auth-card h2 {
+    color: var(--primary-green);
+    margin-bottom: 10px;
+}
+
+.auth-card input {
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.switch-text {
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+.switch-text span {
+    color: var(--primary-green);
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: underline;
+}

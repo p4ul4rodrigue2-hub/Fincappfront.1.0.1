@@ -1,0 +1,153 @@
+/* 1. Estado Base del Botón */
+.voice-fab {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%); /* Lo centra perfectamente */
+    width: 65px;
+    height: 65px;
+    background-color: #76bc21; /* El verde FincApp */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efecto rebote */
+}
+
+/* 2. Efecto al pasar el mouse (Hover) */
+.voice-fab:hover {
+    transform: translateX(-50%) scale(1.15); /* Crece un poquito, no tanto como antes */
+    background-color: #1a4b84; /* Cambia al azul del logo */
+}
+
+/* 3. Efecto cuando se está usando (Activo) */
+.voice-fab:active {
+    transform: translateX(-50%) scale(0.95); /* Se hunde un poco al presionar */
+}
+
+.voice-fab span {
+    font-size: 32px;
+}
+
+/* 4. El indicador de "Escuchando" */
+.voice-indicator {
+    position: fixed;
+    bottom: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    display: none; /* Se activa con JS cuando grabas */
+    z-index: 1000;
+}
+
+/* 2. Layout Principal */
+.dashboard-container {
+    display: flex; 
+    min-height: 100vh;
+}
+
+/* 3. SIDEBAR (Base) - Usamos el ID para asegurar prioridad */
+#sidebar {
+    width: 250px;
+    min-width: 250px;
+    background-color: var(--primary-green);
+    color: var(--white);
+    transition: all 0.3s ease;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0; 
+}
+
+/* ESTADO COLAPSADO - El !important aquí es vital para romper el min-width anterior */
+#sidebar.collapsed {
+    width: 80px !important;
+    min-width: 80px !important;
+}
+
+/* 4. Header de la Sidebar */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    height: 70px;
+}
+
+.sidebar-logo {
+    max-height: 40px;
+    width: auto;
+    transition: opacity 0.3s;
+}
+
+/* Escondemos elementos al colapsar */
+#sidebar.collapsed .text,
+#sidebar.collapsed .sidebar-logo {
+    display: none !important;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* 5. Navegación */
+.nav-links {
+    list-style: none;
+    padding: 10px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+#sidebar.collapsed .nav-links a {
+    justify-content: center;
+}
+
+.icon {
+    margin-right: 15px;
+    font-size: 1.2rem;
+}
+
+#sidebar.collapsed .icon {
+    margin-right: 0;
+}
+
+/* 6. Contenido Principal */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    transition: margin-left 0.3s ease;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    #sidebar {
+        width: 100% !important;
+        min-width: 100% !important;
+        height: auto;
+    }
+}
